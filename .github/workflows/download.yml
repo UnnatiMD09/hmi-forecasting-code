@@ -1,0 +1,23 @@
+name: Download HMI 512x512 data
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [download_hmi.py, .github/workflows/download.yml]
+permissions:
+  contents: write
+concurrency:
+  group: download-hmi
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas requests numcodecs matplotlib
+      - run: python -u download_hmi.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
