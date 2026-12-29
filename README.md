@@ -2,9 +2,11 @@
 
 Code and data for forecasting SDO/HMI full-disk magnetograms 6 hours ahead.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UnnatiMD09/hmi-forecasting-code/blob/main/download_hmi.ipynb)
+**Status:** 36 monthly files for 2012-2014 are on the [Releases page](https://github.com/UnnatiMD09/hmi-forecasting-code/releases/tag/hmi-512-data).
 
-`download_hmi.ipynb` downloads HMI Bz at 512x512 from NASA's public SDOMLv2 dataset (one frame every 3 hours, 2012-2014) and uploads monthly files to this repo's Releases page.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/UnnatiMD09/hmi-forecasting-code/blob/main/view_hmi_data.ipynb) View the files and sample images.
+
+`download_hmi.py` builds the files from NASA's public SDOMLv2 dataset (HMI Bz, 512x512, one frame every 3 hours) and runs on GitHub Actions. `download_hmi.ipynb` is a Colab version of the same job.
 
 Bz comes from HMI vector magnetograms, not the `hmi.M_720s` line-of-sight product. Solar rotation is not removed.
 
