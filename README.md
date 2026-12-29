@@ -8,6 +8,15 @@ Code for forecasting SDO/HMI full-disk magnetograms 6 hours ahead.
 
 `hmi_512_to_github.ipynb` streams HMI Bz from NASA's public SDOMLv2 dataset, keeps one frame every 3 hours for 2012-2014, and uploads one file per month to the Releases page of a separate public repo, `hmi-512-forecasting`.
 
+### Quickest way: one Colab cell
+
+```
+!wget -q -O hmi_download.py https://raw.githubusercontent.com/UnnatiMD09/hmi-forecasting-code/main/hmi_download.py
+%run hmi_download.py
+```
+
+### Or use the notebook
+
 1. Run the first three code cells (settings, functions, test). They need no token and upload nothing.
 2. If the test looks right, add a GitHub token to Colab Secrets as `GITHUB_TOKEN` (classic token, `public_repo` scope only). Never put the token in a cell.
 3. Choose Runtime > Run all. After a disconnect, choose Run all again; finished months are skipped.
