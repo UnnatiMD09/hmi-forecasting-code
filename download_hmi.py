@@ -199,9 +199,13 @@ import numpy as np
 
 def load(folder="."):
     files = sorted(glob.glob(f"{folder}/hmi512_*.npz"))
-    parts = [np.load(f) for f in files]
-    data = np.concatenate([p["data"] for p in parts])
-    time = np.concatenate([p["time"] for p in parts])
+    times = [np.load(f)["time"] for f in files]
+    time = np.concatenate(times)
+    data = np.empty((len(time), 512, 512), np.float16)   # about 4.4 GB for 3 years
+    i = 0
+    for f, t in zip(files, times):
+        data[i:i + len(t)] = np.load(f)["data"]
+        i += len(t)
     return data, time
 '''
 README = f"""# HMI 512x512 data
