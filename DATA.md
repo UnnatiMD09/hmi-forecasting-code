@@ -16,9 +16,8 @@ The data files are in **[Releases](https://github.com/UnnatiMD09/hmi-forecasting
 
 ## Use
 ```python
-from load_data import load, sequences
+from load_data import load
 data, time = load("folder_with_npz_files")
-X, Y = sequences(time)   # inputs T-18, T-12, T-6, T; target T+6 h
 ```
 
 ## Source and credit

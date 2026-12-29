@@ -192,7 +192,7 @@ def put_file(path, text):
         body["sha"] = old.json()["sha"]
     call("PUT", f"{R}/contents/{path}", json=body)
 
-LOADER = '''"""Load the monthly files and build forecasting sequences."""
+LOADER = '''"""Load the monthly HMI files."""
 import glob
 import numpy as np
 
@@ -203,19 +203,6 @@ def load(folder="."):
     data = np.concatenate([p["data"] for p in parts])
     time = np.concatenate([p["time"] for p in parts])
     return data, time
-
-
-def sequences(time, inputs=(-18, -12, -6, 0), lead=6):
-    """Index arrays (N, len(inputs)) and (N,). Sequences crossing a data gap are skipped."""
-    pos = {t: i for i, t in enumerate(time.astype("datetime64[h]"))}
-    X, Y = [], []
-    for t in pos:
-        need = [t + np.timedelta64(h, "h") for h in (*inputs, lead)]
-        if all(n in pos for n in need):
-            ids = [pos[n] for n in need]
-            X.append(ids[:-1])
-            Y.append(ids[-1])
-    return np.array(X), np.array(Y)
 '''
 README = f"""# HMI 512x512 data
 
@@ -235,9 +222,8 @@ The data files are in **[Releases](https://github.com/{owner}/{REPO_NAME}/releas
 
 ## Use
 ```python
-from load_data import load, sequences
+from load_data import load
 data, time = load("folder_with_npz_files")
-X, Y = sequences(time)   # inputs T-18, T-12, T-6, T; target T+6 h
 ```
 
 ## Source and credit
